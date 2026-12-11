@@ -144,6 +144,12 @@ do
 	local lastDistance = nil
 	local function UpdateDistanceTextWithTimer(self, elapsed)
 		local distance = C_Navigation.GetDistance()
+		if not distance then
+			self.DistanceText:SetShown(false)
+			self.TimeText:SetShown(false)
+			throttle = 0
+			return
+		end
 		self.DistanceText:SetShown(true)
 		self.DistanceText:SetText(IN_GAME_NAVIGATION_RANGE:format(GetDistanceString(Round(distance))))
 		throttle = throttle + elapsed
